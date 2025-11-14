@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ITnux Tech — Hardware Nation</title>
+  <meta name="description" content="ITnux Tech | Hardware Performance | CPU Benchmarks | Minecraft Hosting Nation" />
+  <style>
+    :root {
+      /* New "Professional" Color Palette */
+      --bg: #f8f9fa; /* Light gray background */
+      --panel: #ffffff; /* White for cards/panels */
+      --text-primary: #212529; /* Dark, readable text */
+      --text-muted: #6c757d; /* Standard muted gray */
+      --accent: #0056b3; /* A stable, corporate blue */
+      --accent-light: #007bff; /* A lighter blue for links */
+      --border-color: #dee2e6; /* Subtle border color */
+      --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.05); /* Softer shadow */
+      
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    
+    * { box-sizing: border-box; }
+    
+    html, body {
+      height: 100%;
+      background: var(--bg); /* Solid light background */
+      color: var(--text-primary);
+      margin: 0;
+      line-height: 1.6;
+    }
+    
+    a {
+      color: var(--accent-light);
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    
+    .wrap {
+      max-width: 1200px;
+      margin: 18px auto;
+      padding: 0 18px; /* Padding on sides only */
+    }
+
+    /* NAV */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: var(--panel);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-color);
+    }
+    
+    .brand { display: flex; align-items: center; gap: 14px; }
+    
+    .logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      background: var(--accent); /* Solid accent background */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      box-shadow: none;
+    }
+    .logo span {
+      font-weight: 800;
+      color: #ffffff; /* White text on blue */
+      font-size: 18px;
+      letter-spacing: 0.6px;
+    }
+    
+    header h1 {
+      font-size: 18px;
+      margin: 0;
+      color: var(--text-primary); /* Dark text */
+    }
+    
+    nav { display: flex; gap: 8px; align-items: center; }
+    
+    nav button {
+      background: transparent;
+      border: 2px solid transparent;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 600; /* Slightly less bold */
+      cursor: pointer;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+    nav button:hover {
+      color: var(--accent);
+      background-color: rgba(0, 86, 179, 0.05);
+      border-color: transparent;
+    }
+    nav button.active {
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: none;
+      border-bottom: 2px solid var(--accent); /* Underline for active */
+      border-radius: 6px 6px 0 0;
+    }
+
+    /* layout */
+    main { margin-top: 24px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    
+    .hero { display: flex; gap: 24px; align-items: stretch; }
+    
+    .card {
+      border-radius: 12px;
+      padding: 24px; /* More padding */
+      background: var(--panel);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+    }
+    
+    .intro h2 {
+      color: var(--text-primary); /* Changed from cyan */
+      font-size: 28px;
+      margin: 0 0 12px;
+    }
+    .intro p { color: var(--text-muted); margin: 0 0 16px; }
+    
+    .cta { display: flex; gap: 12px; }
+    
+    .btn {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 2px solid var(--accent);
+    }
+     .btn.primary:hover {
+      background: #004494; /* Darker blue on hover */
+      border-color: #004494;
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 24px;
+      margin-top: 24px;
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    
+    .service {
+      padding: 16px;
+      border-radius: 8px;
+      background: #fdfdfd; /* Very slight off-white */
+      border: 1px solid var(--border-color);
+    }
+    .service h4 { margin: 0 0 4px; color: var(--text-primary); }
+    .service p { color: var(--text-muted); font-size: 14px; margin:0; }
+
+    /* portfolio cards */
+    .portfolio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .proj {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: var(--panel);
+      transition: box-shadow 0.2s ease;
+    }
+    .proj:hover {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+    .proj .thumb {
+      height: 160px;
+      background: #e9ecef; /* Placeholder bg */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .proj .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .proj .info { padding: 16px; }
+    .proj h3 { margin: 0; color: var(--accent); }
+    .proj p { margin: 6px 0 0; color: var(--text-muted); font-size: 14px; }
+
+    /* tables / bench */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    th {
+      background: var(--bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .gallery .photo {
+      height: 140px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 16px;
+    }
+    .contact-grid .card { height: 100%; }
+
+    footer {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      text-align: center;
+      background: var(--panel);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .two { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .hero { flex-direction: column; }
+      .logo { display: none; }
+    }
+
+    /* small helpers */
+    .muted { color: var(--text-muted) !important; }
+    
+    .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: rgba(0, 86, 179, 0.05);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    
+    pre {
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 8px;
+      overflow: auto;
+      border: 1px solid var(--border-color);
+      color: #333;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo"><span>IT</span></div>
+        <div>
+          <h1>ITnux Tech — Hardware Nation</h1>
+          <div class="muted">CPU Research · Hosting · Community</div>
+        </div>
+      </div>
+      <nav id="mainNav">
+        <button data-page="home" class="active">Home</button>
+        <button data-page="about">About</button>
+        <button data-page="services">Services</button>
+        <button data-page="portfolio">Portfolio</button>
+        <button data-page="benchmarks">Benchmarks</button>
+        <button data-page="community">Community</button>
+        <button data-page="partners">Partners</button>
+        <button data-page="contact">Contact</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="page active">
+        <div class="hero">
+          <div class="card intro">
+            <h2>Performance-first hardware for gaming, hosting & edge.</h2>
+            <p class="muted">ITnux Tech builds CPU-aware server stacks, runs transparent benchmarks, and optimizes for stable high-TPS Minecraft hosting and creative workloads.</p>
+            <div class="cta">
+              <button class="btn primary" onclick="goto('contact')">Hire / Consult</button>
+              <button class="btn" onclick="goto('portfolio')">See Projects</button>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+              <div class="tag">Free 10-min consult</div>
+              <div class="tag">Discord: ITnux Nation</div>
+            </div>
+          </div>
+          <aside class="card">
+            <h3>Quick Contact</h3>
+            <p><strong>Email:</strong> <a href="mailto:ITnux@proton.me">ITnux@proton.me</a></p>
+            <p><strong>Discord:</strong> <a href="https://discord.gg/gSzvqfmUz" target="_blank">Join ITnux Nation</a></p>
+            <p class="muted" style="margin-top:8px">Also: portfolio, benchmarks & community all in one place.</p>
+          </aside>
+        </div>
+
+        <div class="two">
+          <div class="card">
+            <h2>What I do</h2>
+            <div class="grid">
+              <div class="service"><h4>CPU Benchmarking</h4><p class="muted">Transparent tests, reproducible results, easy recommendations.</p></div>
+              <div class="service"><h4>Server Optimization</h4><p class="muted">JVM tuning, disk I/O, and OS-level improvements for stable hosting.</p></div>
+              <div class="service"><h4>Custom Builds</h4><p class="muted">Workstations & edge nodes built for specific workloads.</p></div>
+              <div class="service"><h4>Consulting</h4><p class="muted">Short advisory calls and long-term system design.</p></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Quick Stats</h3>
+            <p class="muted">A few highlights of ITnux work</p>
+            <div style="display:flex;gap:12px;margin-top:12px">
+              <div style="flex:1;padding:16px;background:var(--bg);border:1px solid var(--border-color);border-radius:8px;text-align:center"><strong>100+</strong><div class="muted">Benchmarks</div></div>
+              <div style="flex:1;padding:16px;background:var(--bg);border:1px solid var(--border-color);border-radius:8px;text-align:center"><strong>500+</strong><div class="muted">Community members</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="page">
+        <div class="card">
+          <h2>About ITnux Tech</h2>
+          <p class="muted">I am Mota — founder of ITnux Tech. My passion is hardware architecture and squeezing real-world performance from CPUs and systems. I document every test, explain why results happen, and share optimizations that anyone can apply.</p>
+          <div style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap">
+            <div class="service"><h4>Background</h4><p class="muted">Self-taught hardware tinkerer, benchmarking enthusiast and server optimizer.</p></div>
+            <div class="service"><h4>Approach</h4><p class="muted">Measure → Optimize → Document → Share. Transparency & reproducibility are core.</p></div>
+            <div class="service"><h4>Mission</h4><p class="muted">Make hosting faster, cheaper and more reliable for communities.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="page">
+        <div class="card">
+          <h2>Services</h2>
+          <div class="grid">
+            <div class="service"><h4>Server Optimization</h4><p class="muted">Complete audit + tuning (JVM, OS, disk, network) for Minecraft & game servers.</p></div>
+            <div class="service"><h4>Hardware Performance Boost</h4><p class="muted">Cooling, BIOS, power profiles and thermal solutions to sustain performance.</p></div>
+            <div class="service"><h4>Custom PC / Workstation Builds</h4><p class="muted">Optimized builds for editing, streaming & hosting.</p></div>
+            <div class="service"><h4>Benchmark Reporting</h4><p class="muted">Professional benchmark reports with clear recommendations.</p></div>
+            <div class="service"><h4>Training & Workshops</h4><p class="muted">Live sessions on benchmarking, JVM tuning and server best practices.</p></div>
+            <div class="service"><h4>Free 10-min Guide</h4><p class="muted">Free quick consult: "Parts selection" — 10 minutes only.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio" class="page">
+        <div class="card">
+          <h2>Portfolio</h2>
+          <p class="muted">Selected projects, builds and benchmark reports. Click to view details.</p>
+          <div class="portfolio" id="projects">
+            <div class="proj">
+              <div class="thumb"><img src="https://images.unsplash.com/photo-1616599073781-8e2e2b6e1c64?q=80&w=1200&auto=format&fit=crop" alt="build"></div>
+              <div class="info"><h3>Mini CPU Benchmark Lab</h3><p class="muted">Simulated CPU tests and JVM optimizations for Minecraft hosting.</p></div>
+            </div>
+            <div class="proj">
+              <div class="thumb"><img src="https://images.unsplash.com/photo-1605902711622-cfb43c443f6c?q=80&w=1200&auto=format&fit=crop" alt="workstation"></div>
+              <div class="info"><h3>Edge Workstation Build</h3><p class="muted">High-efficiency workstation optimized for streaming and editing.</p></div>
+            </div>
+            <div class="proj">
+              <div class="thumb"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop" alt="datacenter"></div>
+              <div class="info"><h3>Micro Data Node</h3><p class="muted">Small form-factor compute node for low-latency hosting.</p></div>
+            </div>
+            <div class="proj">
+              <div class="thumb"><img src="https://images.unsplash.com/photo-1581091215369-7d1e1713a8b1?q=80&w=1200&auto=format&fit=crop" alt="parts"></div>
+              <div class="info"><h3>Parts Selection Guide</h3><p class="muted">Guides for budget to premium builds, with benchmarks.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="benchmarks" class="page">
+        <div class="card">
+          <h2>Benchmarks</h2>
+          <p class="muted">Representative benchmark snapshots. Full reports available on request.</p>
+          <table>
+            <thead>
+              <tr><th>CPU</th><th>Test</th><th>Score</th><th>Temp</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Ryzen 9 7950X</td><td>Cinebench R23 (multi)</td><td>38100</td><td>78°C</td></tr>
+              <tr><td>Intel i9-13900K</td><td>Cinebench R23 (single)</td><td>2345</td><td>86°C</td></tr>
+              <tr><td>Threadripper Pro</td><td>Server Mix (custom)</td><td>148000</td><td>82°C</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="community" class="page">
+        <div class="card">
+          <h2>Community</h2>
+          <p class="muted">Join ITnux Nation on Discord — hardware talk, benchmarks, collabs, and hosting ops.</p>
+          <div style="margin-top:16px" class="gallery">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1200&auto=format&fit=crop" alt="community"></div>
+            <div class="photo"><img src="https://images.unsplash.com/photo-1526378725489-9d3b7d5a2c2b?q=80&w=1200&auto=format&fit=crop" alt="testing"></div>
+            <div class="photo"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop" alt="lab"></div>
+            <div class="photo"><img src="https://images.unsplash.com/photo-1527430253228-e93688616381?q=80&w=1200&auto=format&fit=crop" alt="build"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="partners" class="page">
+        <div class="card">
+          <h2>Partners & Investors</h2>
+          <p class="muted">We partner with small hosting brands, hardware shops and individual investors who believe in performance-first hosting.</p>
+          <div style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap">
+            <div class="service"><h4>Local Hardware Shops</h4><p class="muted">On-ground testing & barter partnerships.</p></div>
+            <div class="service"><h4>Freelance Engineers</h4><p class="muted">Benchmark & optimization contractors.</p></div>
+            <div class="service"><h4>Investors</h4><p class="muted">Performance-driven hosting & edge infra.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="page">
+        <div class="card contact-grid">
+          <div>
+            <h2>Contact</h2>
+            <p class="muted">Ready to optimize, consult or collaborate? Reach out.</p>
+            <p><strong>Email:</strong> <a href="mailto:ITnux@proton.me">ITnux@proton.me</a></p>
+            <p><strong>Discord:</strong> <a href="https://discord.gg/gSzvqfmUz" target="_blank">ITnux Nation</a></p>
+            <p style="margin-top:12px"><strong>Services & Booking:</strong></p>
+            <ul class="muted">
+              <li>Quick 10-min consult (free)</li>
+              <li>Full server audit (paid)</li>
+              <li>Custom build & deployment</li>
+            </ul>
+          </div>
+          <aside class="card" style="background: var(--bg); border: 1px dashed var(--border-color);">
+            <h3>Book a slot</h3>
+            <p class="muted">Select a service and email for scheduling. (Manual email booking)</p>
+            <div style="margin-top:10px">
+               <a class="btn primary" href="mailto:ITnux@proton.me">Email ITnux</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      &copy; 2025 ITnux Tech · Built by Mota · <span class="muted">Designed for Hardware Nation</span>
+    </footer>
+
+  </div>
+  
+  <script>
+    // Simple SPA navigation
+    const nav = document.getElementById('mainNav');
+    nav.addEventListener('click', (e)=>{
+      if(e.target.dataset && e.target.dataset.page){
+        goto(e.target.dataset.page);
+        Array.from(nav.querySelectorAll('button')).forEach(b=>b.classList.remove('active'));
+        e.target.classList.add('active');
+      }
+    });
+    function goto(page){
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      const el = document.getElementById(page);
+      if(el) el.classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    // keyboard shortcuts: 1..8 pages
+    window.addEventListener('keydown', (e)=>{
+      if(document.activeElement.tagName==='INPUT' || document.activeElement.tagName==='TEXTAREA') return;
+      if(e.key>='1' && e.key<='8'){
+        const idx = parseInt(e.key)-1;
+        const pages = ['home','about','services','portfolio','benchmarks','community','partners','contact'];
+        goto(pages[idx]);
+        Array.from(nav.querySelectorAll('button')).forEach(b=>b.classList.remove('active'));
+        nav.querySelectorAll('button')[idx].classList.add('active');
+      }
+    });
+  </script>
+</body>
+</html>
